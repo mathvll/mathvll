@@ -281,7 +281,7 @@ def build_langs_svg(profile: dict) -> str:
       <circle cx="{x + 26}" cy="{y}" r="10" fill="{color}" fill-opacity="0.2" stroke="{color}" />
       <text x="{x + 26}" y="{y + 3}" text-anchor="middle" fill="#f8fafc" font-size="8" font-weight="700" font-family="Segoe UI, Arial, sans-serif">{escape(mark)}</text>
       <text x="{x + 44}" y="{y + 4}" fill="#e2e8f0" font-size="12" font-family="Segoe UI, Arial, sans-serif">{escape(label)}</text>
-      <text x="{x + 300}" y="{y + 4}" text-anchor="end" fill="#f8fafc" font-size="12" font-weight="600" font-family="Segoe UI, Arial, sans-serif">{percentage_label}</text>
+      <text x="{x + 300}" y="{y + 4}" text-anchor="end" fill="#f8fafc" font-size="12" font-weight="600" font-family="Segoe UI, Arial, sans-serif">{escape(percentage_label)}</text>
       <rect x="{x + 44}" y="{y + 10}" width="250" height="3" rx="1.5" fill="#25324a" />
       <rect x="{x + 44}" y="{y + 10}" width="{bar_width:.1f}" height="3" rx="1.5" fill="{color}" />
     </g>'''
