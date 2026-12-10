@@ -378,16 +378,20 @@ def main() -> None:
     year_start = now.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
     month_start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
     profile = post_graphql(GRAPHQL_QUERY, {"login": USERNAME})["user"]
-    commit_counts = post_graphql(
-        COMMIT_COUNTS_QUERY,
-        {
-            "login": USERNAME,
-            "yearStart": year_start.isoformat().replace("+00:00", "Z"),
-            "monthStart": month_start.isoformat().replace("+00:00", "Z"),
-            "now": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
-        },
-        token=METRICS_TOKEN,
-    )["user"]
+    commit_variables = {
+        "login": USERNAME,
+        "yearStart": year_start.isoformat().replace("+00:00", "Z"),
+        "monthStart": month_start.isoformat().replace("+00:00", "Z"),
+        "now": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+    }
+    try:
+        commit_counts = post_graphql(COMMIT_COUNTS_QUERY, commit_variables, token=METRICS_TOKEN)["user"]
+    except RuntimeError as exc:
+        cause = exc.__cause__
+        if not METRICS_TOKEN or not isinstance(cause, urllib.error.HTTPError) or cause.code not in (401, 403):
+            raise
+        print("::warning::O GitHub recusou METRICS_TOKEN. Usando a contagem do token padrão.")
+        commit_counts = post_graphql(COMMIT_COUNTS_QUERY, commit_variables)["user"]
     profile.update(commit_counts)
     profile["organizations"] = fetch_organizations(USERNAME)
     hyppe_social = fetch_hyppesocial_repositories()
