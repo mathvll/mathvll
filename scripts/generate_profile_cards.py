@@ -14,11 +14,12 @@ OUTPUT_STATS = REPO_ROOT / "github-stats.svg"
 OUTPUT_LANGS = REPO_ROOT / "top-langs.svg"
 OUTPUT_METRICS = REPO_ROOT / "github-metrics.svg"
 USERNAME = os.environ.get("GITHUB_USERNAME", "mathvll")
-TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("METRICS_TOKEN")
+TOKEN = os.environ.get("GITHUB_TOKEN")
+METRICS_TOKEN = os.environ.get("METRICS_TOKEN")
 
 
 GRAPHQL_QUERY = """
-query ProfileData($login: String!, $yearStart: DateTime!, $monthStart: DateTime!, $now: DateTime!) {
+query ProfileData($login: String!) {
   user(login: $login) {
     name
     login
@@ -28,12 +29,6 @@ query ProfileData($login: String!, $yearStart: DateTime!, $monthStart: DateTime!
     }
     following {
       totalCount
-    }
-    yearCommits: contributionsCollection(from: $yearStart, to: $now) {
-      totalCommitContributions
-    }
-    monthCommits: contributionsCollection(from: $monthStart, to: $now) {
-      totalCommitContributions
     }
     contributionsCollection {
       contributionCalendar {
@@ -63,6 +58,20 @@ query ProfileData($login: String!, $yearStart: DateTime!, $monthStart: DateTime!
           }
         }
       }
+    }
+  }
+}
+""".strip()
+
+
+COMMIT_COUNTS_QUERY = """
+query ProfileCommitCounts($login: String!, $yearStart: DateTime!, $monthStart: DateTime!, $now: DateTime!) {
+  user(login: $login) {
+    yearCommits: contributionsCollection(from: $yearStart, to: $now) {
+      totalCommitContributions
+    }
+    monthCommits: contributionsCollection(from: $monthStart, to: $now) {
+      totalCommitContributions
     }
   }
 }
@@ -108,16 +117,17 @@ query HyppeSocialRepositories {
 """.strip()
 
 
-def post_graphql(query: str, variables: dict) -> dict:
-    if not TOKEN:
-        raise RuntimeError("GITHUB_TOKEN nao configurado.")
+def post_graphql(query: str, variables: dict, *, token: str | None = None) -> dict:
+    token = token or TOKEN
+    if not token:
+        raise RuntimeError("Token do GitHub nao configurado.")
 
     payload = json.dumps({"query": query, "variables": variables}).encode("utf-8")
     request = urllib.request.Request(
         API_URL,
         data=payload,
         headers={
-            "Authorization": f"Bearer {TOKEN}",
+            "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
             "User-Agent": f"{USERNAME}-profile-cards",
         },
@@ -367,15 +377,18 @@ def main() -> None:
     now = datetime.now(timezone.utc)
     year_start = now.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
     month_start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-    profile = post_graphql(
-        GRAPHQL_QUERY,
+    profile = post_graphql(GRAPHQL_QUERY, {"login": USERNAME})["user"]
+    commit_counts = post_graphql(
+        COMMIT_COUNTS_QUERY,
         {
             "login": USERNAME,
             "yearStart": year_start.isoformat().replace("+00:00", "Z"),
             "monthStart": month_start.isoformat().replace("+00:00", "Z"),
             "now": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
         },
+        token=METRICS_TOKEN,
     )["user"]
+    profile.update(commit_counts)
     profile["organizations"] = fetch_organizations(USERNAME)
     hyppe_social = fetch_hyppesocial_repositories()
     profile["hyppeSocialRepositories"] = hyppe_social["totalCount"]

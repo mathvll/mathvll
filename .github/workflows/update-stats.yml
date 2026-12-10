@@ -28,6 +28,7 @@ jobs:
       - name: Gerar SVGs locais
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python scripts/generate_profile_cards.py
 
