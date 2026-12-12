@@ -5,10 +5,10 @@
 
 <p align="center">
   <a href="#projetos"><b>Projetos</b></a> ·
+  <a href="#hyppesocial"><b>HyppeSocial</b></a> ·
   <a href="#stack"><b>Stack</b></a> ·
   <a href="#numeros"><b>Números</b></a> ·
-  <a href="#alem-do-codigo"><b>Além do código</b></a> ·
-  <a href="https://hyppesocial.com"><b>HyppeSocial</b></a>
+  <a href="#alem-do-codigo"><b>Além do código</b></a>
 </p>
 
 <p align="center">
@@ -45,6 +45,18 @@ Chat em tempo real para a rede local e a VPN: um binário, um arquivo SQLite e n
 <br>
 <img src="https://raw.githubusercontent.com/mathvll/teiachat/main/docs/assets/dashboard.gif" alt="Painel do teiachat no terminal, com endereços de acesso, QR code, pessoas online e atividade ao vivo" width="100%">
 </details>
+
+<a name="hyppesocial"></a>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/secao-hyppesocial-mobile.svg">
+  <img src="assets/secao-hyppesocial.svg" alt="HyppeSocial: no que venho trabalhando ultimamente" width="100%">
+</picture>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/hyppesocial-mobile.svg">
+  <img src="assets/hyppesocial.svg" alt="Pagamentos: checkout em etapas, com Pix e cartão. CRM: pedidos, clientes e campanhas de e-mail em um só painel. API de métricas: dados de redes sociais com cache e monitoramento. Qualidade: testes e acompanhamento dos serviços 24 horas por dia." width="100%">
+</picture>
 
 <a name="stack"></a>
 

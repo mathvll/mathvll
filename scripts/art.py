@@ -166,12 +166,18 @@ def hero(metrics: dict, mobile: bool) -> str:
 
 
 ICONS = {
+    "growth": '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    "card": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h4"/>',
+    "people": '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><path d="M16 5a3.5 3.5 0 0 1 0 6.5"/><path d="M18 15c2 .7 3 2.500 3 5"/>',
+    "pulse": '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+    "check": '<path d="M12 3 4.5 6v5.500c0 4.600 3.200 8.400 7.500 9.500 4.300-1.100 7.500-4.900 7.500-9.500V6z"/><path d="m9 12 2 2 4-4"/>',
     "projects": '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
     "stack": '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
     "numbers": '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
     "marketing": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="#fff"/>',
 }
 SECTIONS = [
+    ("hyppesocial", "HyppeSocial", "No que venho trabalhando ultimamente", "No que venho trabalhando", "growth"),
     ("projetos", "Projetos", "O que está aberto para você usar e ler", "Abertos para você usar e ler", "projects"),
     ("stack", "Da API ao deploy", "As ferramentas que uso em cada etapa", "O que uso em cada etapa", "stack"),
     ("numeros", "Em números", "Repositórios públicos e privados, meus e da HyppeSocial", "Públicos, privados e HyppeSocial", "numbers"),
@@ -305,6 +311,36 @@ def numbers(metrics: dict, mobile: bool) -> str:
     return document(width, height, "Atividade no GitHub em números", desc, "\n".join(parts), css=css, defs=defs)
 
 
+WORK = [
+    ("card", "Pagamentos", ["Checkout em etapas,", "com Pix e cartão"]),
+    ("people", "CRM", ["Pedidos, clientes e campanhas", "de e-mail em um só painel"]),
+    ("pulse", "API de métricas", ["Dados de redes sociais com", "cache e monitoramento"]),
+    ("check", "Qualidade", ["Testes e acompanhamento dos", "serviços 24 horas por dia"]),
+]
+
+
+def work(mobile: bool) -> str:
+    if mobile:
+        width, height, card_w, card_h, size = 720, 796, 640, 166, 27
+        spots = [(40, 40 + i * 184) for i in range(4)]
+    else:
+        width, height, card_w, card_h, size = 1280, 372, 590, 136, 22
+        spots = [(40 + (i % 2) * 610, 40 + (i // 2) * 156) for i in range(4)]
+    parts = ['<ellipse cx="15%" cy="0%" rx="60%" ry="90%" fill="url(#glowB)" opacity=".8"/>',
+             '<ellipse cx="90%" cy="100%" rx="50%" ry="90%" fill="url(#glowA)" opacity=".8"/>']
+    tile = card_h - 68
+    for i, ((x, y), (icon, name, lines)) in enumerate(zip(spots, WORK)):
+        scale, left = tile / 38, x + 28 + tile + 26
+        parts.append(
+            f'<g class="rise" style="animation-delay:{i * .12:.2f}s"><rect x="{x}" y="{y}" width="{card_w}" height="{card_h}" rx="18" fill="#171c2b" stroke="{LILAC}" stroke-opacity=".35"/>'
+            f'<rect x="{x + 28}" y="{y + 34}" width="{tile}" height="{tile}" rx="{n(tile * .26)}" fill="url(#tile)"/>'
+            f'<g transform="translate({n(x + 28 + tile / 2 - 12 * scale)} {n(y + 34 + tile / 2 - 12 * scale)}) scale({scale:.2f})" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</g>'
+            + text(left, y + card_h / 2 - size * .95, name, n(size * 1.25), weight=750)
+            + "".join(text(left, y + card_h / 2 + size * (.55 + k * 1.35), line, size, fill="#c9cfe0") for k, line in enumerate(lines)) + "</g>")
+    desc = "; ".join(f"{name}: {' '.join(lines)}" for _, name, lines in WORK)
+    return document(width, height, "No que venho trabalhando na HyppeSocial", desc, "\n".join(parts))
+
+
 # valor que rola, complemento, nome, detalhe
 MARKETING = [
     ("100", "mil+", "conversões", "no mercado de SMM"),
@@ -341,6 +377,7 @@ def main() -> None:
         files[f"stack{suffix}"] = stack(mobile)
         files[f"numeros{suffix}"] = numbers(metrics, mobile)
         files[f"marketing{suffix}"] = marketing(mobile)
+        files[f"hyppesocial{suffix}"] = work(mobile)
         for slug, title, subtitle, short, icon in SECTIONS:
             files[f"secao-{slug}{suffix}"] = section(title, short if mobile else subtitle, icon, mobile)
     for name, svg in files.items():
