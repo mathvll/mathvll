@@ -341,9 +341,9 @@ def work(mobile: bool) -> str:
     return document(width, height, "No que venho trabalhando na HyppeSocial", desc, "\n".join(parts))
 
 
-# valor que rola, complemento, nome, detalhe em até duas linhas
+# valor que rola, complemento, nome, detalhe em até três linhas
 MARKETING = [
-    ("43", "%", "de conversão média", ["com Google Ads no mercado", "de SMM, em 2025"]),
+    ("43", "%", "taxa de conversão", ["cliques no Google Ads que", "viraram conversão, na média", "de 2025 no mercado de SMM"]),
     ("20", "mil+", "clientes em 2025", ["no ecossistema de lojas", "da HyppeSocial"]),
     ("100", "mil+", "conversões", ["no mercado de SMM"]),
     ("2", "anos+", "de mídia paga", ["com Google Ads", "e Meta Ads"]),
@@ -352,10 +352,10 @@ MARKETING = [
 
 def marketing(mobile: bool) -> str:
     if mobile:
-        width, height, size, label, small = 720, 556, 92, 30, 24
-        spots = [(44 + (i % 2) * 340, 122 + (i // 2) * 256) for i in range(4)]
+        width, height, size, label, small = 720, 590, 92, 30, 24
+        spots = [(44 + (i % 2) * 340, 122 + (i // 2) * 284) for i in range(4)]
     else:
-        width, height, size, label, small = 1280, 252, 84, 25, 20
+        width, height, size, label, small = 1280, 276, 84, 25, 20
         spots = [(56 + i * 306, 116) for i in range(4)]
     defs, parts = "", ['<ellipse cx="10%" cy="100%" rx="50%" ry="90%" fill="url(#glowB)" opacity=".7"/>',
                        '<ellipse cx="90%" cy="0%" rx="50%" ry="90%" fill="url(#glowA)" opacity=".7"/>']
