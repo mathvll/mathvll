@@ -15,9 +15,10 @@
   <a href="https://www.linkedin.com/in/matheus-villar-5b92a71a7"><img alt="Meu perfil no LinkedIn" src="https://img.shields.io/badge/LinkedIn-vamos%20conversar-4f6cf7?style=for-the-badge&labelColor=161a24"></a>
 </p>
 
-Comecei em 2024, criando automações em Python para resolver problemas do meu próprio negócio e prospectar clientes de forma orgânica. Hoje trabalho todos os dias nos produtos da [HyppeSocial](https://hyppesocial.com) e em projetos independentes, de Saquarema, RJ.
-
-<br>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/principio-mobile.svg">
+  <img src="assets/principio.svg" alt="Entendo como as pessoas usam o que eu faço e transformo isso em produto melhor. Foi o que o marketing me ensinou, e vale para código, produto e operação." width="100%">
+</picture>
 
 <a name="projetos"></a>
 
@@ -94,9 +95,4 @@ Chat em tempo real para a rede local e a VPN: um binário, um arquivo SQLite e n
 <picture>
   <source media="(max-width: 600px)" srcset="assets/marketing-mobile.svg">
   <img src="assets/marketing.svg" alt="Taxa de conversão de 43% dos cliques no Google Ads, na média de 2025 no mercado de SMM, mais de 20 mil clientes em 2025 no ecossistema de lojas da HyppeSocial, mais de 100 mil conversões no mercado de SMM e mais de 2 anos de mídia paga com Google Ads e Meta Ads" width="100%">
-</picture>
-
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/principio-mobile.svg">
-  <img src="assets/principio.svg" alt="Entendo como as pessoas usam o que eu faço e transformo isso em produto melhor. Foi o que o marketing me ensinou, e vale para código, produto e operação." width="100%">
 </picture>
