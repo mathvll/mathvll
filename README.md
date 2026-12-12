@@ -1,5 +1,3 @@
-<a name="topo"></a>
-
 <picture>
   <source media="(max-width: 600px)" srcset="assets/hero-mobile.svg">
   <img src="assets/hero.svg" alt="Matheus Villar, desenvolvedor full-stack com foco em backend e fundador da HyppeSocial. Animação em que cada ponto é um dos meus repositórios." width="100%">
@@ -18,7 +16,11 @@ Comecei em 2024, criando automações em Python para resolver problemas do meu p
 <br>
 
 <a name="projetos"></a>
-<img src="assets/secao-projetos.svg" alt="Projetos" width="100%">
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/secao-projetos-mobile.svg">
+  <img src="assets/secao-projetos.svg" alt="Projetos" width="100%">
+</picture>
 
 ### [teiachat](https://github.com/mathvll/teiachat)
 
@@ -40,20 +42,24 @@ Chat em tempo real para a rede local e a VPN: um binário, um arquivo SQLite e n
 <img src="https://raw.githubusercontent.com/mathvll/teiachat/main/docs/assets/dashboard.gif" alt="Painel do teiachat no terminal, com endereços de acesso, QR code, pessoas online e atividade ao vivo" width="100%">
 </details>
 
-<p align="right"><a href="#topo">↑ voltar ao topo</a></p>
-
 <a name="stack"></a>
-<img src="assets/secao-stack.svg" alt="Da API ao deploy" width="100%">
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/secao-stack-mobile.svg">
+  <img src="assets/secao-stack.svg" alt="Da API ao deploy" width="100%">
+</picture>
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/stack-mobile.svg">
-  <img src="assets/stack.svg" alt="Interface: React, Next.js, Tailwind CSS e SwiftUI (explorando). API: Node.js, TypeScript, Python, Flask e Zod. Dados: PostgreSQL, MySQL, SQLite, Supabase e Drizzle ORM. Deploy: Linux, Vercel e GitHub Actions. Automação: Python, Selenium, OpenAI API e Bash." width="100%">
+  <img src="assets/stack.svg" alt="Interface: React, Next.js, Tailwind CSS e SwiftUI (explorando). API: Node.js, TypeScript, Python, Flask e PHP. Dados: PostgreSQL, MySQL, SQLite, Supabase, Drizzle ORM e Zod. Deploy: Linux, Vercel e GitHub Actions. Automação: Python, Selenium, OpenAI API e Bash." width="100%">
 </picture>
 
-<p align="right"><a href="#topo">↑ voltar ao topo</a></p>
-
 <a name="numeros"></a>
-<img src="assets/secao-numeros.svg" alt="Em números" width="100%">
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/secao-numeros-mobile.svg">
+  <img src="assets/secao-numeros.svg" alt="Em números" width="100%">
+</picture>
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/numeros-mobile.svg">
@@ -62,19 +68,16 @@ Chat em tempo real para a rede local e a VPN: um binário, um arquivo SQLite e n
 
 <p align="center"><sub>Ativo é o repositório que recebeu push nos últimos 30 dias. Forks não entram na conta. <a href=".github/workflows/update-stats.yml">Atualizado por GitHub Actions</a>.</sub></p>
 
-<p align="right"><a href="#topo">↑ voltar ao topo</a></p>
-
 <a name="alem-do-codigo"></a>
-<img src="assets/secao-alem-do-codigo.svg" alt="Além do código" width="100%">
 
-<table>
-  <tr>
-    <td width="33%" valign="top"><h3>100 mil+</h3>conversões no mercado de SMM</td>
-    <td width="33%" valign="top"><h3>43%</h3>de conversão média em uma campanha de abril de 2025</td>
-    <td width="33%" valign="top"><h3>2+ anos</h3>com Google Ads e Meta Ads</td>
-  </tr>
-</table>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/secao-alem-do-codigo-mobile.svg">
+  <img src="assets/secao-alem-do-codigo.svg" alt="Além do código" width="100%">
+</picture>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/marketing-mobile.svg">
+  <img src="assets/marketing.svg" alt="Mais de 100 mil conversões no mercado de SMM, 43% de conversão média em uma campanha de abril de 2025 e mais de 2 anos com Google Ads e Meta Ads" width="100%">
+</picture>
 
 Essa experiência pesa nas minhas decisões de produto: gosto de entender como as pessoas usam o que eu faço e transformar isso em melhorias de código, produto e operação.
-
-<p align="right"><a href="#topo">↑ voltar ao topo</a></p>

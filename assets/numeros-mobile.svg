@@ -13,8 +13,8 @@
     .ring { transform-box: fill-box; transform-origin: center; opacity: 0; animation: pulse 3.6s ease-out infinite }
     .packet { opacity: 0; animation: travel 4s cubic-bezier(.45,0,.55,1) infinite }
     @keyframes roll { from { transform: translateY(var(--from)) } }
-    @keyframes grow { from { transform: scaleX(0) } }
     .roll { animation: roll 1.8s cubic-bezier(.2,.8,.2,1) backwards }
+    @keyframes grow { from { transform: scaleX(0) } }
     .grow { transform-box: fill-box; transform-origin: left; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) .3s backwards }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
   </style>

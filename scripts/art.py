@@ -38,6 +38,10 @@ BASE_CSS = """
 REDUCED_CSS = """
     @media (prefers-reduced-motion: reduce) { * { animation: none !important } }"""
 
+ROLL_CSS = """
+    @keyframes roll { from { transform: translateY(var(--from)) } }
+    .roll { animation: roll 1.8s cubic-bezier(.2,.8,.2,1) backwards }"""
+
 
 def n(value: float) -> str:
     return f"{value:.1f}".rstrip("0").rstrip(".")
@@ -168,30 +172,35 @@ ICONS = {
     "marketing": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="#fff"/>',
 }
 SECTIONS = [
-    ("projetos", "Projetos", "O que está aberto para você usar e ler", "projects"),
-    ("stack", "Da API ao deploy", "As ferramentas que uso em cada etapa", "stack"),
-    ("numeros", "Em números", "Repositórios públicos e privados, meus e da HyppeSocial", "numbers"),
-    ("alem-do-codigo", "Além do código", "O que aprendi com marketing de performance", "marketing"),
+    ("projetos", "Projetos", "O que está aberto para você usar e ler", "Abertos para você usar e ler", "projects"),
+    ("stack", "Da API ao deploy", "As ferramentas que uso em cada etapa", "O que uso em cada etapa", "stack"),
+    ("numeros", "Em números", "Repositórios públicos e privados, meus e da HyppeSocial", "Públicos, privados e HyppeSocial", "numbers"),
+    ("alem-do-codigo", "Além do código", "O que aprendi com marketing de performance", "Marketing de performance", "marketing"),
 ]
 
 
-def section(title: str, subtitle: str, icon: str) -> str:
+def section(title: str, subtitle: str, icon: str, mobile: bool) -> str:
+    width, height = (720, 168) if mobile else (1280, 150)
+    size, label, gx, fade = (50, 30, 690, .35) if mobile else (42, 22, 1150, .75)
+    middle, left = height / 2, 32 if mobile else 40
+    tile = 96 if mobile else 78
+    x, scale = left + tile + 28, tile / 36
     body = "\n".join([
-        '<ellipse cx="90" cy="75" rx="480" ry="190" fill="url(#glowA)"/>',
-        f'<g opacity=".75">{galaxy(1150, 75, 90, 0, 14, SOFT, dot=2.6)}</g>',
-        '<rect width="6" height="150" fill="url(#tile)"/>',
-        '<rect x="40" y="36" width="78" height="78" rx="20" fill="url(#tile)"/>',
-        f'<g transform="translate(53 49) scale(2.17)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</g>',
-        text(146, 77, title, 42, weight=800, extra='letter-spacing="-0.8"'),
-        text(147, 110, subtitle, 22, fill=MUTED),
+        f'<ellipse cx="90" cy="{n(middle)}" rx="480" ry="190" fill="url(#glowA)"/>',
+        f'<g opacity="{fade}">{galaxy(gx, middle, 90, 0, 14, SOFT, dot=2.6)}</g>',
+        f'<rect width="6" height="{height}" fill="url(#tile)"/>',
+        f'<rect x="{left}" y="{n(middle - tile / 2)}" width="{tile}" height="{tile}" rx="{n(tile * .26)}" fill="url(#tile)"/>',
+        f'<g transform="translate({n(left + tile / 2 - 12 * scale)} {n(middle - 12 * scale)}) scale({scale:.2f})" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</g>',
+        text(x, middle + size * .05, title, size, weight=800, extra='letter-spacing="-0.8"'),
+        text(x + 1, middle + size * .05 + label * 1.5, subtitle, label, fill=MUTED),
     ])
-    return document(1280, 150, title, subtitle, body)
+    return document(width, height, title, subtitle, body)
 
 
 STAGES = [
     ("Interface", ["React e Next.js", "Tailwind CSS", "SwiftUI (explorando)"], SOFT),
-    ("API", ["Node.js e TypeScript", "Python e Flask", "Zod"], LILAC),
-    ("Dados", ["PostgreSQL e MySQL", "SQLite e Supabase", "Drizzle ORM"], "#ffd166"),
+    ("API", ["Node.js e TypeScript", "Python e Flask", "PHP"], LILAC),
+    ("Dados", ["PostgreSQL e MySQL", "SQLite e Supabase", "Drizzle ORM e Zod"], "#ffd166"),
     ("Deploy", ["Linux", "Vercel", "GitHub Actions"], GREEN),
 ]
 AUTOMATION = "Python, Selenium, OpenAI API e Bash"
@@ -289,13 +298,38 @@ def numbers(metrics: dict, mobile: bool) -> str:
     dates = [metrics[key]["updatedAt"] for key in ("personal", "org", "contributions")]
     year, month, day = min(dates).split("-")
     parts.append(text(width - left, height - 22, f"Atualizado em {day}/{month}/{year}", small - 3, fill="#8b93aa", anchor="end"))
-    css = """
-    @keyframes roll { from { transform: translateY(var(--from)) } }
+    css = ROLL_CSS + """
     @keyframes grow { from { transform: scaleX(0) } }
-    .roll { animation: roll 1.8s cubic-bezier(.2,.8,.2,1) backwards }
     .grow { transform-box: fill-box; transform-origin: left; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) .3s backwards }"""
     desc = "; ".join(f"{value} {name} ({detail})" for value, name, detail, _ in items)
     return document(width, height, "Atividade no GitHub em números", desc, "\n".join(parts), css=css, defs=defs)
+
+
+# valor que rola, complemento, nome, detalhe
+MARKETING = [
+    ("100", "mil+", "conversões", "no mercado de SMM"),
+    ("43", "%", "de conversão média", "em uma campanha de abril de 2025"),
+    ("2", "anos+", "de mídia paga", "com Google Ads e Meta Ads"),
+]
+
+
+def marketing(mobile: bool) -> str:
+    if mobile:
+        width, height, size, label, small = 720, 640, 100, 31, 25
+        spots = [(48, 124 + i * 198) for i in range(3)]
+    else:
+        width, height, size, label, small = 1280, 232, 92, 25, 20
+        spots = [(56 + i * 410, 122) for i in range(3)]
+    defs, parts = "", ['<ellipse cx="10%" cy="100%" rx="50%" ry="90%" fill="url(#glowB)" opacity=".7"/>',
+                       '<ellipse cx="90%" cy="0%" rx="50%" ry="90%" fill="url(#glowA)" opacity=".7"/>']
+    for i, ((x, y), (value, unit, name, detail)) in enumerate(zip(spots, MARKETING)):
+        defs += f'\n    <clipPath id="digits{i}"><rect x="{x - 4}" y="{n(y - size * .92)}" width="390" height="{n(size * 1.06)}"/></clipPath>'
+        parts += [odometer(x, y, value, size, TEXT, i),
+                  text(x + len(value) * size * .62 + 8, y, unit, n(size * .5), fill=LILAC, weight=750),
+                  text(x + 2, y + label * 1.7, name, label, weight=650),
+                  text(x + 2, y + label * 1.7 + small * 1.55, detail, small, fill=MUTED)]
+    desc = "; ".join(f"{value} {unit} {name} {detail}" for value, unit, name, detail in MARKETING)
+    return document(width, height, "Marketing de performance em números", desc, "\n".join(parts), css=ROLL_CSS, defs=defs)
 
 
 def main() -> None:
@@ -306,8 +340,9 @@ def main() -> None:
         files[f"hero{suffix}"] = hero(metrics, mobile)
         files[f"stack{suffix}"] = stack(mobile)
         files[f"numeros{suffix}"] = numbers(metrics, mobile)
-    for slug, title, subtitle, icon in SECTIONS:
-        files[f"secao-{slug}"] = section(title, subtitle, icon)
+        files[f"marketing{suffix}"] = marketing(mobile)
+        for slug, title, subtitle, short, icon in SECTIONS:
+            files[f"secao-{slug}{suffix}"] = section(title, short if mobile else subtitle, icon, mobile)
     for name, svg in files.items():
         (ASSETS / f"{name}.svg").write_text(svg, encoding="utf-8")
     print(f"{len(files)} SVGs em {ASSETS.relative_to(ROOT)}/")

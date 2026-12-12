@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="640" viewBox="0 0 720 640" role="img" aria-labelledby="t d">
+  <title id="t">Marketing de performance em números</title>
+  <desc id="d">100 mil+ conversões no mercado de SMM; 43 % de conversão média em uma campanha de abril de 2025; 2 anos+ de mídia paga com Google Ads e Meta Ads</desc>
+  <style>
+    @keyframes spin { to { transform: rotate(360deg) } }
+    @keyframes pulse { 0% { transform: scale(1); opacity: .7 } 70%, 100% { transform: scale(4.2); opacity: 0 } }
+    @keyframes pop { from { transform: scale(0) } }
+    @keyframes rise { from { transform: translateY(14px); opacity: 0 } }
+    @keyframes travel { 0% { offset-distance: 0%; opacity: 0 } 8%, 92% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+    .spin { animation: spin 160s linear infinite }
+    .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) backwards }
+    .dot { transform-box: fill-box; transform-origin: center; animation: pop .6s cubic-bezier(.2,.7,.2,1) backwards }
+    .ring { transform-box: fill-box; transform-origin: center; opacity: 0; animation: pulse 3.6s ease-out infinite }
+    .packet { opacity: 0; animation: travel 4s cubic-bezier(.45,0,.55,1) infinite }
+    @keyframes roll { from { transform: translateY(var(--from)) } }
+    .roll { animation: roll 1.8s cubic-bezier(.2,.8,.2,1) backwards }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121624"/><stop offset="1" stop-color="#0b0d14"/></linearGradient>
+    <radialGradient id="glowA"><stop offset="0" stop-color="#4f6cf7" stop-opacity=".42"/><stop offset="1" stop-color="#4f6cf7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB"><stop offset="0" stop-color="#7c3aed" stop-opacity=".42"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6cf7"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <clipPath id="frame"><rect width="720" height="640" rx="22"/></clipPath>
+    <clipPath id="digits0"><rect x="44" y="32" width="390" height="106"/></clipPath>
+    <clipPath id="digits1"><rect x="44" y="230" width="390" height="106"/></clipPath>
+    <clipPath id="digits2"><rect x="44" y="428" width="390" height="106"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="720" height="640" fill="url(#bg)"/>
+<ellipse cx="10%" cy="100%" rx="50%" ry="90%" fill="url(#glowB)" opacity=".7"/>
+<ellipse cx="90%" cy="0%" rx="50%" ry="90%" fill="url(#glowA)" opacity=".7"/>
+<g clip-path="url(#digits0)"><g class="roll" style="--from:120.0px;animation-delay:0.00s"><text x="79" y="4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">0</text><text x="79" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">1</text></g><g class="roll" style="--from:0.0px;animation-delay:0.10s"><text x="141" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">0</text></g><g class="roll" style="--from:0.0px;animation-delay:0.20s"><text x="203" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">0</text></g></g>
+<text x="242" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="50" font-weight="750" fill="#b794ff" text-anchor="start">mil+</text>
+<text x="50" y="176.7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="31" font-weight="650" fill="#f3f5fa" text-anchor="start">conversões</text>
+<text x="50" y="215.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="25" font-weight="400" fill="#a3abc2" text-anchor="start">no mercado de SMM</text>
+<g clip-path="url(#digits1)"><g class="roll" style="--from:480.0px;animation-delay:0.12s"><text x="79" y="-158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">0</text><text x="79" y="-38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">1</text><text x="79" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">2</text><text x="79" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">3</text><text x="79" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">4</text></g><g class="roll" style="--from:360.0px;animation-delay:0.22s"><text x="141" y="-38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">0</text><text x="141" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">1</text><text x="141" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">2</text><text x="141" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">3</text></g></g>
+<text x="180" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="50" font-weight="750" fill="#b794ff" text-anchor="start">%</text>
+<text x="50" y="374.7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="31" font-weight="650" fill="#f3f5fa" text-anchor="start">de conversão média</text>
+<text x="50" y="413.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="25" font-weight="400" fill="#a3abc2" text-anchor="start">em uma campanha de abril de 2025</text>
+<g clip-path="url(#digits2)"><g class="roll" style="--from:240.0px;animation-delay:0.24s"><text x="79" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">0</text><text x="79" y="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">1</text><text x="79" y="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="#f3f5fa" text-anchor="middle">2</text></g></g>
+<text x="118" y="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="50" font-weight="750" fill="#b794ff" text-anchor="start">anos+</text>
+<text x="50" y="572.7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="31" font-weight="650" fill="#f3f5fa" text-anchor="start">de mídia paga</text>
+<text x="50" y="611.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="25" font-weight="400" fill="#a3abc2" text-anchor="start">com Google Ads e Meta Ads</text>
+  </g>
+  <rect x=".5" y=".5" width="719" height="639" rx="21.5" fill="none" stroke="#fff" stroke-opacity=".09"/>
+</svg>
