@@ -40,10 +40,6 @@ Chat em tempo real para a rede local e a VPN: um binário, um arquivo SQLite e n
 <img src="https://raw.githubusercontent.com/mathvll/teiachat/main/docs/assets/dashboard.gif" alt="Painel do teiachat no terminal, com endereços de acesso, QR code, pessoas online e atividade ao vivo" width="100%">
 </details>
 
-### [PurpleFeed](https://github.com/mathvll/PurpleFeed)
-
-Landing page configurável para campanhas de marketing, em React, Express e Tailwind CSS. Preserva o `gclid` até o app de destino, registra eventos no GA4 e traz um script que prepara o deploy com nginx e systemd.
-
 <p align="right"><a href="#topo">↑ voltar ao topo</a></p>
 
 <a name="stack"></a>
