@@ -11,6 +11,10 @@
   <a href="https://hyppesocial.com"><b>HyppeSocial</b></a>
 </p>
 
+<p align="center">
+  <a href="https://www.linkedin.com/in/matheus-villar-5b92a71a7"><img alt="Meu perfil no LinkedIn" src="https://img.shields.io/badge/LinkedIn-vamos%20conversar-4f6cf7?style=for-the-badge&labelColor=161a24"></a>
+</p>
+
 Comecei em 2024, criando automações em Python para resolver problemas do meu próprio negócio e prospectar clientes de forma orgânica. Hoje trabalho todos os dias nos produtos da [HyppeSocial](https://hyppesocial.com) e em projetos independentes, de Saquarema, RJ.
 
 <br>
