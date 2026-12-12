@@ -93,7 +93,10 @@ Chat em tempo real para a rede local e a VPN: um binário, um arquivo SQLite e n
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/marketing-mobile.svg">
-  <img src="assets/marketing.svg" alt="Mais de 100 mil conversões no mercado de SMM, 43% de conversão média em uma campanha de abril de 2025 e mais de 2 anos com Google Ads e Meta Ads" width="100%">
+  <img src="assets/marketing.svg" alt="43% de conversão média com Google Ads no mercado de SMM em 2025, mais de 20 mil clientes em 2025 no ecossistema de lojas da HyppeSocial, mais de 100 mil conversões no mercado de SMM e mais de 2 anos de mídia paga com Google Ads e Meta Ads" width="100%">
 </picture>
 
-Essa experiência pesa nas minhas decisões de produto: gosto de entender como as pessoas usam o que eu faço e transformar isso em melhorias de código, produto e operação.
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/principio-mobile.svg">
+  <img src="assets/principio.svg" alt="Entendo como as pessoas usam o que eu faço e transformo isso em produto melhor. Foi o que o marketing me ensinou, e vale para código, produto e operação." width="100%">
+</picture>

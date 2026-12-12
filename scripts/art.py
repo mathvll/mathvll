@@ -341,31 +341,57 @@ def work(mobile: bool) -> str:
     return document(width, height, "No que venho trabalhando na HyppeSocial", desc, "\n".join(parts))
 
 
-# valor que rola, complemento, nome, detalhe
+# valor que rola, complemento, nome, detalhe em até duas linhas
 MARKETING = [
-    ("100", "mil+", "conversões", "no mercado de SMM"),
-    ("43", "%", "de conversão média", "em uma campanha de abril de 2025"),
-    ("2", "anos+", "de mídia paga", "com Google Ads e Meta Ads"),
+    ("43", "%", "de conversão média", ["com Google Ads no mercado", "de SMM, em 2025"]),
+    ("20", "mil+", "clientes em 2025", ["no ecossistema de lojas", "da HyppeSocial"]),
+    ("100", "mil+", "conversões", ["no mercado de SMM"]),
+    ("2", "anos+", "de mídia paga", ["com Google Ads", "e Meta Ads"]),
 ]
 
 
 def marketing(mobile: bool) -> str:
     if mobile:
-        width, height, size, label, small = 720, 640, 100, 31, 25
-        spots = [(48, 124 + i * 198) for i in range(3)]
+        width, height, size, label, small = 720, 556, 92, 30, 24
+        spots = [(44 + (i % 2) * 340, 122 + (i // 2) * 256) for i in range(4)]
     else:
-        width, height, size, label, small = 1280, 232, 92, 25, 20
-        spots = [(56 + i * 410, 122) for i in range(3)]
+        width, height, size, label, small = 1280, 252, 84, 25, 20
+        spots = [(56 + i * 306, 116) for i in range(4)]
     defs, parts = "", ['<ellipse cx="10%" cy="100%" rx="50%" ry="90%" fill="url(#glowB)" opacity=".7"/>',
                        '<ellipse cx="90%" cy="0%" rx="50%" ry="90%" fill="url(#glowA)" opacity=".7"/>']
-    for i, ((x, y), (value, unit, name, detail)) in enumerate(zip(spots, MARKETING)):
-        defs += f'\n    <clipPath id="digits{i}"><rect x="{x - 4}" y="{n(y - size * .92)}" width="390" height="{n(size * 1.06)}"/></clipPath>'
+    for i, ((x, y), (value, unit, name, details)) in enumerate(zip(spots, MARKETING)):
+        defs += f'\n    <clipPath id="digits{i}"><rect x="{x - 4}" y="{n(y - size * .92)}" width="300" height="{n(size * 1.06)}"/></clipPath>'
         parts += [odometer(x, y, value, size, TEXT, i),
-                  text(x + len(value) * size * .62 + 8, y, unit, n(size * .5), fill=LILAC, weight=750),
-                  text(x + 2, y + label * 1.7, name, label, weight=650),
-                  text(x + 2, y + label * 1.7 + small * 1.55, detail, small, fill=MUTED)]
-    desc = "; ".join(f"{value} {unit} {name} {detail}" for value, unit, name, detail in MARKETING)
+                  text(x + len(value) * size * .62 + 8, y, unit, n(size * .48), fill=LILAC, weight=750),
+                  text(x + 2, y + label * 1.7, name, label, weight=650)]
+        parts += [text(x + 2, y + label * 1.7 + small * (1.55 + k * 1.35), line, small, fill=MUTED) for k, line in enumerate(details)]
+    desc = "; ".join(f"{value} {unit} {name} {' '.join(details)}" for value, unit, name, details in MARKETING)
     return document(width, height, "Marketing de performance em números", desc, "\n".join(parts), css=ROLL_CSS, defs=defs)
+
+
+def principle(mobile: bool) -> str:
+    if mobile:
+        width, height, size, small, left = 720, 420, 46, 27, 48
+        lines, notes = ["Entendo como as pessoas", "usam o que eu faço", "e transformo isso em", "produto melhor."], [
+            "Foi o que o marketing me ensinou, e vale", "para código, produto e operação."]
+        accent = 2
+    else:
+        width, height, size, small, left = 1280, 226, 42, 23, 60
+        lines, notes = ["Entendo como as pessoas usam o que eu faço", "e transformo isso em produto melhor."], [
+            "Foi o que o marketing me ensinou, e vale para código, produto e operação."]
+        accent = 1
+    defs = f"""
+    <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="{left}" y1="0" x2="{left + width * .6:.0f}" y2="0"><stop offset="0" stop-color="{SOFT}"/><stop offset="1" stop-color="{LILAC}"/></linearGradient>"""
+    parts = ['<ellipse cx="0%" cy="50%" rx="55%" ry="110%" fill="url(#glowB)"/>',
+             '<ellipse cx="100%" cy="50%" rx="45%" ry="110%" fill="url(#glowA)" opacity=".7"/>',
+             f'<rect width="8" height="{height}" fill="url(#tile)"/>']
+    top = size * 1.75
+    for i, line in enumerate(lines):
+        parts.append(f'<g class="rise" style="animation-delay:{i * .15:.2f}s">'
+                     + text(left, top + i * size * 1.28, line, size, fill="url(#shine)" if i >= accent else TEXT, weight=800, extra='letter-spacing="-0.8"') + "</g>")
+    base = top + (len(lines) - 1) * size * 1.28 + small * 2.1
+    parts += [text(left + 1, base + i * small * 1.4, note, small, fill="#b9c0d4") for i, note in enumerate(notes)]
+    return document(width, height, " ".join(lines), " ".join(notes), "\n".join(parts), defs=defs)
 
 
 def main() -> None:
@@ -377,6 +403,7 @@ def main() -> None:
         files[f"stack{suffix}"] = stack(mobile)
         files[f"numeros{suffix}"] = numbers(metrics, mobile)
         files[f"marketing{suffix}"] = marketing(mobile)
+        files[f"principio{suffix}"] = principle(mobile)
         files[f"hyppesocial{suffix}"] = work(mobile)
         for slug, title, subtitle, short, icon in SECTIONS:
             files[f"secao-{slug}{suffix}"] = section(title, short if mobile else subtitle, icon, mobile)

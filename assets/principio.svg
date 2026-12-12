@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="226" viewBox="0 0 1280 226" role="img" aria-labelledby="t d">
+  <title id="t">Entendo como as pessoas usam o que eu faço e transformo isso em produto melhor.</title>
+  <desc id="d">Foi o que o marketing me ensinou, e vale para código, produto e operação.</desc>
+  <style>
+    @keyframes spin { to { transform: rotate(360deg) } }
+    @keyframes pulse { 0% { transform: scale(1); opacity: .7 } 70%, 100% { transform: scale(4.2); opacity: 0 } }
+    @keyframes pop { from { transform: scale(0) } }
+    @keyframes rise { from { transform: translateY(14px); opacity: 0 } }
+    @keyframes travel { 0% { offset-distance: 0%; opacity: 0 } 8%, 92% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+    .spin { animation: spin 160s linear infinite }
+    .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) backwards }
+    .dot { transform-box: fill-box; transform-origin: center; animation: pop .6s cubic-bezier(.2,.7,.2,1) backwards }
+    .ring { transform-box: fill-box; transform-origin: center; opacity: 0; animation: pulse 3.6s ease-out infinite }
+    .packet { opacity: 0; animation: travel 4s cubic-bezier(.45,0,.55,1) infinite }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121624"/><stop offset="1" stop-color="#0b0d14"/></linearGradient>
+    <radialGradient id="glowA"><stop offset="0" stop-color="#4f6cf7" stop-opacity=".42"/><stop offset="1" stop-color="#4f6cf7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB"><stop offset="0" stop-color="#7c3aed" stop-opacity=".42"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f6cf7"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <clipPath id="frame"><rect width="1280" height="226" rx="22"/></clipPath>
+    <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="828" y2="0"><stop offset="0" stop-color="#7c95ff"/><stop offset="1" stop-color="#b794ff"/></linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="226" fill="url(#bg)"/>
+<ellipse cx="0%" cy="50%" rx="55%" ry="110%" fill="url(#glowB)"/>
+<ellipse cx="100%" cy="50%" rx="45%" ry="110%" fill="url(#glowA)" opacity=".7"/>
+<rect width="8" height="226" fill="url(#tile)"/>
+<g class="rise" style="animation-delay:0.00s"><text x="60" y="73.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="42" font-weight="800" fill="#f3f5fa" text-anchor="start" letter-spacing="-0.8">Entendo como as pessoas usam o que eu faço</text></g>
+<g class="rise" style="animation-delay:0.15s"><text x="60" y="127.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="42" font-weight="800" fill="url(#shine)" text-anchor="start" letter-spacing="-0.8">e transformo isso em produto melhor.</text></g>
+<text x="61" y="175.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#b9c0d4" text-anchor="start">Foi o que o marketing me ensinou, e vale para código, produto e operação.</text>
+  </g>
+  <rect x=".5" y=".5" width="1279" height="225" rx="21.5" fill="none" stroke="#fff" stroke-opacity=".09"/>
+</svg>
