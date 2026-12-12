@@ -2,7 +2,7 @@ name: Gerar metricas do perfil
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -25,15 +25,29 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Gerar SVGs locais
+      - name: Coletar numeros
+        id: metrics
         env:
           GITHUB_TOKEN: ${{ github.token }}
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          METRICS_ORG_TOKEN: ${{ secrets.METRICS_ORG_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
-        run: python scripts/generate_profile_cards.py
+        run: python scripts/metrics.py
 
-      - name: Commitar SVGs atualizados
+      - name: Desenhar SVGs
+        run: python scripts/art.py
+
+      - name: Commitar atualizacao
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          commit_message: "chore: atualiza cards de metricas do perfil"
-          file_pattern: "github-stats.svg top-langs.svg github-metrics.svg"
+          commit_message: "chore: atualiza metricas do perfil"
+          file_pattern: "data/metrics.json assets/*.svg"
+
+      # Falha por ultimo, depois do commit, para o GitHub avisar que um token precisa ser renovado.
+      - name: Avisar se algum numero ficou desatualizado
+        if: steps.metrics.outputs.stale != ''
+        env:
+          STALE: ${{ steps.metrics.outputs.stale }}
+        run: |
+          echo "::error::Sem atualizar: $STALE. Renove METRICS_TOKEN / METRICS_ORG_TOKEN nos secrets."
+          exit 1

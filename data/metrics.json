@@ -1,0 +1,37 @@
+{
+  "personal": {
+    "total": 74,
+    "active": 12,
+    "languages": {
+      "TypeScript": 35,
+      "Python": 12,
+      "HTML": 7,
+      "JavaScript": 6,
+      "PHP": 3,
+      "C#": 1,
+      "CSS": 1,
+      "Kotlin": 1,
+      "Shell": 1
+    },
+    "updatedAt": "2026-12-12"
+  },
+  "org": {
+    "total": 33,
+    "active": 13,
+    "languages": {
+      "TypeScript": 9,
+      "Python": 7,
+      "JavaScript": 5,
+      "HTML": 3,
+      "PHP": 2,
+      "C#": 1,
+      "Shell": 1
+    },
+    "updatedAt": "2026-12-12"
+  },
+  "contributions": {
+    "lastYear": 9890,
+    "updatedAt": "2026-12-12"
+  },
+  "activeDays": 30
+}

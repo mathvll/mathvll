@@ -1,36 +1,84 @@
-<div align="center">
+<a name="topo"></a>
 
-> Em 2024 comecei a criar automações em Python para resolver problemas reais do meu negócio e prospectar clientes de maneira organica
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/hero-mobile.svg">
+  <img src="assets/hero.svg" alt="Matheus Villar, desenvolvedor full-stack com foco em backend e fundador da HyppeSocial. Animação em que cada ponto é um dos meus repositórios." width="100%">
+</picture>
 
+<p align="center">
+  <a href="#projetos"><b>Projetos</b></a> ·
+  <a href="#stack"><b>Stack</b></a> ·
+  <a href="#numeros"><b>Números</b></a> ·
+  <a href="#alem-do-codigo"><b>Além do código</b></a> ·
+  <a href="https://hyppesocial.com"><b>HyppeSocial</b></a>
+</p>
 
-![Resumo da atividade no GitHub](./github-stats.svg)
+Comecei em 2024, criando automações em Python para resolver problemas do meu próprio negócio e prospectar clientes de forma orgânica. Hoje trabalho todos os dias nos produtos da [HyppeSocial](https://hyppesocial.com) e em projetos independentes, de Saquarema, RJ.
 
-</div>
+<br>
 
-## Sobre mim
+<a name="projetos"></a>
+<img src="assets/secao-projetos.svg" alt="Projetos" width="100%">
 
-Sou desenvolvedor full-stack com foco em backend. Trabalho diariamente em produtos do ecossistema HyppeSocial e em projetos independentes, da API ao deploy.
+### [teiachat](https://github.com/mathvll/teiachat)
 
-Também tenho experiência em marketing de performance: mais de 2 anos com Google Ads e Meta Ads e 100 mil+ conversões no mercado SMM. Em abril de 2025, alcancei 43% de conversão média em uma campanha.
+<p>
+  <a href="https://github.com/mathvll/teiachat/releases/latest"><img alt="Última versão do teiachat" src="https://img.shields.io/github/v/release/mathvll/teiachat?style=for-the-badge&label=vers%C3%A3o&color=4f6cf7&labelColor=161a24"></a>
+  <img alt="macOS, Linux e Windows" src="https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-3b4fd8?style=for-the-badge&labelColor=161a24">
+  <img alt="Feito com Bun" src="https://img.shields.io/badge/feito%20com-Bun-f9f1e1?style=for-the-badge&logo=bun&logoColor=f9f1e1&labelColor=161a24">
+</p>
 
-Gosto de entender como as pessoas usam um produto e transformar esse aprendizado em melhorias de código, produto e operação — especialmente com automações que eliminam tarefas repetitivas.
+Chat em tempo real para a rede local e a VPN: um binário, um arquivo SQLite e nada de nuvem. Quem entra na conversa só abre o endereço no navegador.
 
-<div align="center">
+<a href="https://github.com/mathvll/teiachat">
+  <img src="https://raw.githubusercontent.com/mathvll/teiachat/main/docs/assets/demo.gif" alt="Duas pessoas conversando no teiachat em tempo real, uma no notebook e outra no celular" width="100%">
+</a>
 
-![Distribuição de linguagens nos repositórios](./top-langs.svg)
+<details>
+<summary><b>Ver o painel do terminal</b></summary>
+<br>
+<img src="https://raw.githubusercontent.com/mathvll/teiachat/main/docs/assets/dashboard.gif" alt="Painel do teiachat no terminal, com endereços de acesso, QR code, pessoas online e atividade ao vivo" width="100%">
+</details>
 
-</div>
+### [PurpleFeed](https://github.com/mathvll/PurpleFeed)
 
-## Tecnologias
+Landing page configurável para campanhas de marketing, em React, Express e Tailwind CSS. Preserva o `gclid` até o app de destino, registra eventos no GA4 e traz um script que prepara o deploy com nginx e systemd.
 
-**Desenvolvimento**
+<p align="right"><a href="#topo">↑ voltar ao topo</a></p>
 
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+<a name="stack"></a>
+<img src="assets/secao-stack.svg" alt="Da API ao deploy" width="100%">
 
-**Ferramentas e tecnologias complementares**
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/stack-mobile.svg">
+  <img src="assets/stack.svg" alt="Interface: React, Next.js, Tailwind CSS e SwiftUI (explorando). API: Node.js, TypeScript, Python, Flask e Zod. Dados: PostgreSQL, MySQL, SQLite, Supabase e Drizzle ORM. Deploy: Linux, Vercel e GitHub Actions. Automação: Python, Selenium, OpenAI API e Bash." width="100%">
+</picture>
 
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![Zod](https://img.shields.io/badge/Zod-3E67B1?style=flat-square&logo=zod&logoColor=white) ![Drizzle ORM](https://img.shields.io/badge/Drizzle%20ORM-C5F74F?style=flat-square&logo=drizzle&logoColor=000000) ![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white) ![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=flat-square&logo=selenium&logoColor=white) ![OpenAI API](https://img.shields.io/badge/OpenAI_API-412991?style=flat-square&logo=openai&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=000000)
+<p align="right"><a href="#topo">↑ voltar ao topo</a></p>
 
-**Explorando**
+<a name="numeros"></a>
+<img src="assets/secao-numeros.svg" alt="Em números" width="100%">
 
-![SwiftUI](https://img.shields.io/badge/SwiftUI-0D96F6.svg?style=flat-square&logo=swift&logoColor=white) ![Zsh](https://img.shields.io/badge/Zsh-F15A24?style=flat-square&logo=zsh&logoColor=white)
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/numeros-mobile.svg">
+  <img src="assets/numeros.svg" alt="Total de repositórios, repositórios em desenvolvimento ativo, contribuições nos últimos 12 meses e linguagens principais" width="100%">
+</picture>
+
+<p align="center"><sub>Ativo é o repositório que recebeu push nos últimos 30 dias. Forks não entram na conta. <a href=".github/workflows/update-stats.yml">Atualizado por GitHub Actions</a>.</sub></p>
+
+<p align="right"><a href="#topo">↑ voltar ao topo</a></p>
+
+<a name="alem-do-codigo"></a>
+<img src="assets/secao-alem-do-codigo.svg" alt="Além do código" width="100%">
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><h3>100 mil+</h3>conversões no mercado de SMM</td>
+    <td width="33%" valign="top"><h3>43%</h3>de conversão média em uma campanha de abril de 2025</td>
+    <td width="33%" valign="top"><h3>2+ anos</h3>com Google Ads e Meta Ads</td>
+  </tr>
+</table>
+
+Essa experiência pesa nas minhas decisões de produto: gosto de entender como as pessoas usam o que eu faço e transformar isso em melhorias de código, produto e operação.
+
+<p align="right"><a href="#topo">↑ voltar ao topo</a></p>
