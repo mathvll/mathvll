@@ -1,7 +1,7 @@
 {
   "personal": {
     "total": 69,
-    "active": 9,
+    "active": 8,
     "languages": {
       "TypeScript": 35,
       "Python": 13,
@@ -13,7 +13,7 @@
       "Kotlin": 1,
       "Shell": 1
     },
-    "updatedAt": "2026-12-24"
+    "updatedAt": "2026-12-25"
   },
   "org": {
     "total": 33,
@@ -27,11 +27,11 @@
       "C#": 1,
       "Shell": 1
     },
-    "updatedAt": "2026-12-24"
+    "updatedAt": "2026-12-25"
   },
   "contributions": {
-    "lastYear": 10875,
-    "updatedAt": "2026-12-24"
+    "lastYear": 10999,
+    "updatedAt": "2026-12-25"
   },
   "activeDays": 30
 }
