@@ -7,13 +7,13 @@
       "Python": 13,
       "HTML": 7,
       "JavaScript": 6,
-      "PHP": 3,
+      "PHP": 2,
+      "Shell": 2,
       "C#": 1,
       "CSS": 1,
-      "Kotlin": 1,
-      "Shell": 1
+      "Kotlin": 1
     },
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-30"
   },
   "org": {
     "total": 33,
@@ -27,11 +27,11 @@
       "C#": 1,
       "Shell": 1
     },
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-30"
   },
   "contributions": {
-    "lastYear": 11247,
-    "updatedAt": "2026-12-29"
+    "lastYear": 11498,
+    "updatedAt": "2026-12-30"
   },
   "activeDays": 30
 }
